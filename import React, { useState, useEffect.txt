@@ -1,0 +1,1058 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Menu, X, ChevronRight, Briefcase, TrendingUp, ShieldCheck, 
+  Users, CheckCircle, Star, ChevronDown, Phone, Mail, MapPin, 
+  ArrowRight, FileText, Search, Settings, Play, Globe, ArrowLeft, Home
+} from 'lucide-react';
+
+// --- DICTIONARY UNTUK TUKAR BAHASA ---
+const translations = {
+  EN: {
+    nav: { home: 'Home', services: 'Services', about: 'About', faq: 'FAQ', contact: 'Contact' },
+    btn: { consult: 'Get Consultation', apply: 'Apply Now', learn: 'Learn More', showLess: 'Show Less', back: 'Back to Home', submit: 'Submit Application', sendMsg: 'Send us a Message' },
+    hero: {
+      badge: 'Trusted Financial Advisory',
+      title1: 'Smart Financial Solutions for ',
+      title2: 'Your Future',
+      desc: 'We help individuals restructure commitments and plan better financial strategies to achieve true financial freedom.',
+      perk1: 'No Upfront Fees',
+      perk2: '100% Confidential',
+      growth: 'Financial Growth'
+    },
+    trust: [
+      { title: "Experienced Consultants" },
+      { title: "Financial Strategy Experts" },
+      { title: "Trusted Advisory Team" },
+      { title: "Professional Consultation" }
+    ],
+    services: {
+      badge: "Our Core Services",
+      title: "Comprehensive Financial Solutions",
+      desc: "Tailored strategies to help you manage debt, secure better financing, and build long-term wealth.",
+      items: [
+        { title: "Debt Consolidation", short: "Merge multiple liabilities into a single, manageable payment.", full: "Lower your interest rates and simplify your financial life. We will negotiate with banks to restructure your loans so you only pay one affordable monthly installment." },
+        { title: "Loan Consultation", short: "Get expert advice on structuring your loans.", full: "We help you find the best rates and terms suited to your financial capacity. Whether it's a personal loan, mortgage, or business financing, our advisors will guide you step-by-step." },
+        { title: "Financial Planning", short: "Build a robust roadmap for your future.", full: "From wealth accumulation to retirement planning, we guide every step. We assess your current financial health and provide actionable steps to grow and protect your assets." },
+        { title: "Mortgage Solution", short: "Secure the best rates for your dream home or property refinancing.", full: "We assist in comparing and applying for the most competitive mortgage rates. Whether you are buying a new home or refinancing an existing property to cash out, we manage the entire process for you." }
+      ]
+    },
+    whyUs: {
+      badge: "Why Choose ECFinHub",
+      title: "Your Trusted Partner in Wealth Management",
+      desc: "We don't just offer services; we build lasting partnerships. Our approach is entirely centered around your unique financial situation, ensuring strategies that yield tangible results.",
+      exp: "Years of Experience in Financial Advisory",
+      points: [
+        "Experienced Financial Team",
+        "Professional Advisory",
+        "Structured Financial Planning",
+        "Client Focused Strategy"
+      ]
+    },
+    process: {
+      badge: "Simple Flow",
+      title: "How Our Process Works",
+      desc: "A streamlined 4-step journey from application to financial execution.",
+      stepLabel: "Step",
+      steps: [
+        { title: "Submit Application", desc: "Fill out a simple form to share your financial goals." },
+        { title: "Financial Review", desc: "Our experts analyze your current commitments." },
+        { title: "Strategy Planning", desc: "We design a custom roadmap just for you." },
+        { title: "Execution", desc: "Implement the plan to achieve financial freedom." }
+      ]
+    },
+    testimonials: {
+      badge: "Success Stories",
+      title: "What Our Clients Say",
+      reviews: [
+        { name: "Ahmad Razali", pos: "School Teacher", feedback: "ECFinHub changed how I look at my loans. Their consolidation plan saved me thousands in interest." },
+        { name: "Sarah Lim", pos: "Marketing Manager", feedback: "Highly professional! The consultants were very patient and crafted a strategy that fit my personal goals perfectly." },
+        { name: "Rajesh Kumar", pos: "Software Engineer", feedback: "The process was incredibly smooth. I highly recommend their services to anyone looking to restructure loans." }
+      ]
+    },
+    faq: {
+      badge: "FAQ",
+      title: "Frequently Asked Questions",
+      items: [
+        { q: "What services do you offer?", a: "We specialize in Debt Consolidation, Loan Consultation, and Comprehensive Financial Planning to help you achieve financial stability." },
+        { q: "How long does the process take?", a: "The initial review takes 24-48 hours. Executing a full financial restructuring plan typically takes 2 to 4 weeks depending on complexity." },
+        { q: "Is the consultation free?", a: "Yes, our initial assessment and consultation are 100% free with no obligation to proceed." },
+        { q: "Who is eligible for your services?", a: "Anyone with existing financial commitments, loans, or a desire to plan their financial future better is eligible." },
+        { q: "How do I apply?", a: "You can apply by clicking the 'Apply Now' button on our website and filling out the simple assessment form." }
+      ]
+    },
+    cta: {
+      title1: "Take Control of Your ",
+      title2: "Financial Future",
+      desc: "Speak to our team today and explore smarter financial solutions designed exclusively for your lifestyle and goals."
+    },
+    footer: {
+      desc: "Leading financial advisory firm specializing in debt restructuring, loan consultation, and wealth planning strategies.",
+      company: "Company",
+      servicesLabel: "Services",
+      contact: "Contact Us",
+      office: "Menara HLX,Bukit Bintang 50450 Kuala Lumpur, Malaysia",
+      rights: "All rights reserved.",
+      terms: "Terms of Service",
+      privacy: "Privacy Policy"
+    },
+    form: {
+      title: "Application Form",
+      desc: "Fill in your details below and our financial advisors will get in touch with you shortly.",
+      name: "Full Name",
+      phone: "Phone Number",
+      email: "Email Address",
+      serviceReq: "Service Required",
+      selectSvc: "Select a service...",
+      optDebt: "Debt Consolidation",
+      optLoan: "Loan Consultation",
+      optPlan: "Financial Planning",
+      optMortgage: "Mortgage Solution",
+      optOther: "Other",
+      notes: "Additional Notes (Optional)",
+      notesPlaceholder: "Briefly describe your financial goals or current situation...",
+      success: "Your application has been successfully submitted!"
+    },
+    contactPage: {
+      phone: "Phone",
+      email: "Email",
+      office: "Office"
+    },
+    pages: {
+      servicesTitle: "Our Services",
+      servicesSub: "Discover how we can help you achieve financial stability.",
+      aboutTitle: "About ECFinHub",
+      aboutSub: "Your Trusted Partner in Wealth Management since 2013.",
+      faqTitle: "Frequently Asked Questions",
+      faqSub: "Find answers to common questions about our services.",
+      contactTitle: "Contact Us",
+      contactSub: "Get in touch with our financial experts today."
+    }
+  },
+  MS: {
+    nav: { home: 'Utama', services: 'Servis', about: 'Tentang Kami', faq: 'Soalan Lazim', contact: 'Hubungi' },
+    btn: { consult: 'Dapatkan Konsultasi', apply: 'Mohon Sekarang', learn: 'Ketahui Lanjut', showLess: 'Tutup', back: 'Kembali ke Laman Utama', submit: 'Hantar Permohonan', sendMsg: 'Hantar Mesej' },
+    hero: {
+      badge: 'Penasihat Kewangan Dipercayai',
+      title1: 'Melakar kebebasan Kewangan Untuk ',
+      title2: 'Masa Depan Anda',
+      desc: 'Kami membantu individu menyusun semula komitmen dan merancang strategi kewangan yang lebih baik untuk mencapai kebebasan kewangan yang sebenar.',
+      perk1: 'Tiada Yuran Pendahuluan',
+      perk2: '100% Sulit',
+      growth: 'Penurunan Komitmen'
+    },
+    trust: [
+      { title: "Rundingan Berpengalaman" },
+      { title: "Pakar Strategi Kewangan" },
+      { title: "Pasukan Penasihat Dipercayai" },
+      { title: "Konsultasi Profesional" }
+    ],
+    services: {
+      badge: "Servis Utama Kami",
+      title: "Penyelesaian Kewangan Komprehensif",
+      desc: "Strategi khusus untuk membantu anda mengurus hutang, mendapatkan pembiayaan yang lebih baik, dan membina solusi jangka panjang.",
+      items: [
+        { title: "Penyatuan Hutang", short: "Gabungkan pelbagai komitmen menjadi satu bayaran yang terurus.", full: "Kurangkan kadar faedah anda dan mudahkan pembayaran komitmen anda. Kami akan berunding dengan bank untuk menyusun semula pinjaman anda supaya anda hanya membayar satu ansuran bulanan yang berpatutan." },
+        { title: "Konsultasi Pinjaman", short: "Dapatkan nasihat pakar mengenai penstrukturan pinjaman anda.", full: "Kami membantu anda mencari kadar dan terma terbaik yang sesuai dengan kapasiti kewangan anda. Sama ada pinjaman peribadi, gadai janji, atau pelaburan, penasihat kami akan membimbing anda langkah demi langkah." },
+        { title: "Perancangan Kewangan", short: "Bina pelan hala tuju yang kukuh untuk masa depan anda.", full: "Dari pengumpulan aset hingga perancangan persaraan, kami membimbing setiap langkah. Kami menilai kesihatan kewangan semasa anda dan menyediakan langkah yang boleh diambil untuk mengembangkan dan melindungi aset anda." },
+        { title: "Penyelesaian Hartanah", short: "Dapatkan kadar terbaik untuk rumah idaman atau pembiayaan semula hartanah anda.", full: "Kami membantu membandingkan dan memohon kadar pembiayaan yang paling kompetitif. Sama ada anda membeli rumah baharu atau membiayai semula hartanah sedia ada, kami menguruskan keseluruhan proses untuk anda." }
+      ]
+    },
+    whyUs: {
+      badge: "Kenapa Pilih ECFinHub",
+      title: "Penasihat No. 1 Dipercayai dalam Pengurusan Kewangan",
+      desc: "Kami bukan sekadar menawarkan servis; kami membina solusi yang berpanjangan. Pendekatan kami tertumpu sepenuhnya pada situasi kewangan unik anda, memastikan strategi yang membuahkan hasil yang nyata.",
+      exp: "Tahun Pengalaman Nasihat Kewangan",
+      points: [
+        "Pasukan Kewangan Berpengalaman",
+        "Nasihat Profesional",
+        "Perancangan Kewangan Berstruktur",
+        "Strategi Berfokus Pelanggan"
+      ]
+    },
+    process: {
+      badge: "Aliran Mudah",
+      title: "Bagaimana Proses Kami ?",
+      desc: "4 langkah yang mudah dari permohonan hingga pelaksanaan pelan kewangan.",
+      stepLabel: "Langkah",
+      steps: [
+        { title: "Hantar Permohonan", desc: "Isi borang ringkas untuk kami faham matlamat kewangan anda." },
+        { title: "Semakan Kewangan", desc: "Pakar kami menganalisis komitmen semasa anda." },
+        { title: "Perancangan Strategi", desc: "Kami mereka bentuk pelan hala tuju khusus untuk anda." },
+        { title: "Pelaksanaan", desc: "Laksanakan pelan untuk mencapai kebebasan kewangan." }
+      ]
+    },
+    testimonials: {
+      badge: "Kisah Kejayaan",
+      title: "Apa Kata Pelanggan Kami",
+      reviews: [
+        { name: "Ahmad Razali", pos: "Guru Sekolah", feedback: "ECFinHub mengubah cara saya melihat pinjaman saya. Pelan penyatuan mereka menjimatkan ribuan ringgit dalam faedah." },
+        { name: "Sarah Lim", pos: "Pengurus Pemasaran", feedback: "Sangat profesional! Perunding sangat sabar dan merangka strategi yang sangat sesuai dengan matlamat peribadi saya." },
+        { name: "Rajesh Kumar", pos: "Jurutera Perisian", feedback: "Prosesnya sangat lancar. Saya sangat mengesyorkan perkhidmatan mereka kepada sesiapa yang ingin menyusun semula pinjaman." }
+      ]
+    },
+    faq: {
+      badge: "Soalan Lazim",
+      title: "Soalan Yang Kerap Ditanya",
+      items: [
+        { q: "Apakah servis yang anda tawarkan?", a: "Kami pakar dalam Penyatuan Hutang, Konsultasi Pinjaman, dan Perancangan Kewangan Komprehensif untuk membantu anda mencapai kestabilan kewangan." },
+        { q: "Berapa lamakah proses ini mengambil masa?", a: "Semakan awal mengambil masa 24-72 jam. Melaksanakan pelan penstrukturan kewangan penuh biasanya mengambil masa 2 hingga 4 minggu bergantung pada kerumitan." },
+        { q: "Adakah konsultasi ini percuma?", a: "Ya, penilaian awal dan konsultasi kami adalah 100% percuma tanpa sebarang kewajipan untuk meneruskan." },
+        { q: "Siapakah yang layak untuk servis anda?", a: "Sesiapa sahaja yang mempunyai komitmen kewangan sedia ada, pinjaman, atau keinginan untuk merancang masa depan kewangan mereka dengan lebih baik adalah layak. Kami memenuhi keperluan individu sahaja." },
+        { q: "Bagaimana cara saya memohon?", a: "Anda boleh memohon dengan mengklik butang 'Mohon Sekarang' di laman web kami dan mengisi borang penilaian ringkas, atau dengan menghubungi talian hotline kami secara terus." }
+      ]
+    },
+    cta: {
+      title1: "Kawal ",
+      title2: "Masa Depan Kewangan Anda",
+      desc: "Bercakap dengan pasukan kami hari ini dan terokai penyelesaian kewangan yang lebih bijak yang direka eksklusif untuk gaya hidup dan matlamat anda."
+    },
+    footer: {
+      desc: "Firma penasihat kewangan terkemuka yang pakar dalam penstrukturan semula hutang, konsultasi pinjaman, dan strategi perancangan kekayaan.",
+      company: "Syarikat",
+      servicesLabel: "Servis",
+      contact: "Hubungi Kami",
+      office: "Menara HLX, Bukikt Bintang 50450 Kuala Lumpur, Malaysia",
+      rights: "Hak cipta terpelihara.",
+      terms: "Terma Perkhidmatan",
+      privacy: "Dasar Privasi"
+    },
+    form: {
+      title: "Borang Permohonan",
+      desc: "Isi butiran anda di bawah dan penasihat kewangan kami akan menghubungi anda sebentar lagi.",
+      name: "Nama Penuh",
+      phone: "Nombor Telefon",
+      email: "Alamat E-mel",
+      serviceReq: "Servis Diperlukan",
+      selectSvc: "Pilih servis...",
+      optDebt: "Penyatuan Hutang",
+      optLoan: "Konsultasi Pinjaman",
+      optPlan: "Perancangan Kewangan",
+      optMortgage: "Penyelesaian Gadai Janji",
+      optOther: "Lain-lain",
+      notes: "Nota Tambahan (Pilihan)",
+      notesPlaceholder: "Terangkan secara ringkas matlamat kewangan atau situasi semasa anda...",
+      success: "Permohonan anda telah berjaya dihantar!"
+    },
+    contactPage: {
+      phone: "Telefon",
+      email: "E-mel",
+      office: "Pejabat"
+    },
+    pages: {
+      servicesTitle: "Servis Kami",
+      servicesSub: "Ketahui bagaimana kami boleh membantu anda mencapai kestabilan kewangan.",
+      aboutTitle: "Tentang ECFinHub",
+      aboutSub: "Rakan Kongsi Dipercayai Anda dalam Pengurusan Kekayaan sejak 2013.",
+      faqTitle: "Soalan Lazim",
+      faqSub: "Cari jawapan kepada soalan biasa mengenai perkhidmatan kami.",
+      contactTitle: "Hubungi Kami",
+      contactSub: "Berhubung dengan pakar kewangan kami hari ini."
+    }
+  }
+};
+
+// --- SHARED COMPONENTS ---
+
+const Section = ({ id, className = '', children, bg = 'bg-white' }) => (
+  <section id={id} className={`py-16 md:py-24 ${bg} ${className}`}>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {children}
+    </div>
+  </section>
+);
+
+const Button = ({ children, variant = 'primary', className = '', ...props }) => {
+  const baseStyle = "inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md transition-all duration-300";
+  const variants = {
+    primary: "bg-[#FFCC2A] text-[#023558] hover:bg-yellow-400 hover:shadow-lg font-bold",
+    secondary: "bg-[#023558] text-white hover:bg-blue-900 hover:shadow-lg",
+    outline: "border-[#023558] text-[#023558] hover:bg-[#023558] hover:text-white bg-transparent"
+  };
+  
+  return (
+    <button className={`${baseStyle} ${variants[variant]} ${className}`} {...props}>
+      {children}
+    </button>
+  );
+};
+
+const PageHeader = ({ title, subtitle }) => (
+  <div className="bg-[#023558] pt-32 pb-16 text-center">
+    <div className="max-w-4xl mx-auto px-4">
+      <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">{title}</h1>
+      {subtitle && <p className="text-[#FFCC2A] text-lg">{subtitle}</p>}
+    </div>
+  </div>
+);
+
+// --- MAIN SECTIONS ---
+
+const Navbar = ({ navigate, onApply, lang, toggleLang }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const t = translations[lang];
+
+  const navLinks = [
+    { name: t.nav.home, page: 'home' },
+    { name: t.nav.services, page: 'services' },
+    { name: t.nav.about, page: 'about' },
+    { name: t.nav.faq, page: 'faq' },
+    { name: t.nav.contact, page: 'contact' },
+  ];
+
+  const handleNavClick = (page) => {
+    navigate(page);
+    setIsOpen(false);
+  };
+
+  return (
+    <nav className="fixed w-full z-50 bg-white shadow-md transition-all duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-20">
+          {/* Logo */}
+          <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => handleNavClick('home')}>
+            <div className="flex items-center gap-2">
+              <div className="w-10 h-10 bg-[#023558] rounded-lg flex items-center justify-center text-[#FFCC2A] font-bold text-xl">
+                EC
+              </div>
+              <span className="font-bold text-2xl text-[#023558]">
+                ECFin<span className="text-[#FFCC2A]">Hub</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Desktop Menu */}
+          <div className="hidden md:flex items-center space-x-8">
+            {navLinks.map((link) => (
+              <button 
+                key={link.name} 
+                onClick={() => handleNavClick(link.page)} 
+                className="text-gray-700 hover:text-[#023558] font-medium transition-colors"
+              >
+                {link.name}
+              </button>
+            ))}
+            
+            {/* Butang Tukar Bahasa (Desktop) */}
+            <button 
+              onClick={toggleLang}
+              className="flex items-center gap-1 text-gray-700 hover:text-[#023558] transition-colors bg-gray-100 px-3 py-1.5 rounded-full"
+            >
+              <Globe className="w-4 h-4" />
+              <span className="font-bold text-sm">{lang === 'EN' ? 'MS' : 'EN'}</span>
+            </button>
+            
+            <Button variant="primary" className="ml-4 px-6 py-2" onClick={() => { onApply(); setIsOpen(false); }}>
+              {t.btn.consult}
+            </Button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <div className="flex items-center md:hidden space-x-4">
+            {/* Butang Tukar Bahasa (Mobile - diletakkan sebelah menu) */}
+            <button 
+              onClick={toggleLang}
+              className="flex items-center gap-1 text-gray-700 hover:text-[#023558] bg-gray-100 px-2 py-1 rounded-md"
+            >
+              <Globe className="w-4 h-4" />
+              <span className="font-bold text-sm">{lang === 'EN' ? 'MS' : 'EN'}</span>
+            </button>
+
+            <button 
+              onClick={() => setIsOpen(!isOpen)}
+              className="text-gray-700 hover:text-[#023558] focus:outline-none"
+            >
+              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu Dropdown */}
+      {isOpen && (
+        <div className="md:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0">
+          <div className="px-4 pt-2 pb-6 space-y-1">
+            {navLinks.map((link) => (
+              <button
+                key={link.name}
+                onClick={() => handleNavClick(link.page)}
+                className="block w-full text-left px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-[#023558] hover:bg-gray-50"
+              >
+                {link.name}
+              </button>
+            ))}
+            <div className="pt-4">
+              <Button variant="primary" className="w-full" onClick={() => { onApply(); setIsOpen(false); }}>
+                {t.btn.consult}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+};
+
+const Hero = ({ onApply, lang, navigate }) => {
+  const t = translations[lang];
+  return (
+    <div className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          
+          {/* Left Content */}
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#023558] font-medium text-sm mb-6 border border-blue-100">
+              <ShieldCheck className="w-4 h-4 text-[#FFCC2A]" />
+              <span>{t.hero.badge}</span>
+            </div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#023558] leading-tight mb-6">
+              {t.hero.title1} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#023558] to-[#045b96]">{t.hero.title2}</span>
+            </h1>
+            <p className="text-lg md:text-xl text-[#989A9B] mb-8 max-w-lg leading-relaxed">
+              {t.hero.desc}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button variant="primary" className="group" onClick={onApply}>
+                {t.btn.apply} 
+                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+              <Button variant="outline" onClick={() => navigate('about')}>
+                {t.btn.learn}
+              </Button>
+            </div>
+            
+            {/* Small Trust Badges under buttons */}
+            <div className="mt-10 flex flex-wrap items-center gap-6 text-sm text-[#B4B6B8] font-medium">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-5 h-5 text-[#FFCC2A]" />
+                {t.hero.perk1}
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-5 h-5 text-[#FFCC2A]" />
+                {t.hero.perk2}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Image Container */}
+          <div className="relative z-10 lg:ml-auto w-full max-w-lg mx-auto md:max-w-none">
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] bg-gray-200">
+              <img 
+                src="/assets/images/hero.jpg" 
+                alt="Financial Consultation" 
+                className="w-full h-full object-cover"
+              />
+              {/* Fallback styling placeholder */}
+              <div className="absolute inset-0 flex items-center justify-center -z-10 bg-gray-200 text-gray-400">
+                [ Local Image: /assets/images/hero.jpg ]
+              </div>
+            </div>
+            
+            {/* Floating Element */}
+            <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl flex items-center gap-4">
+              <div className="w-12 h-12 bg-[#FFCC2A] rounded-full flex items-center justify-center">
+                <TrendingUp className="text-[#023558] w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-sm text-[#989A9B] font-medium">{t.hero.growth}</p>
+                <p className="text-xl font-bold text-[#023558]">+45%</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      
+      {/* Background decoration */}
+      <div className="absolute top-0 right-0 -translate-y-12 translate-x-1/3 w-96 h-96 bg-[#FFCC2A] rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+      <div className="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/3 w-96 h-96 bg-[#023558] rounded-full mix-blend-multiply filter blur-3xl opacity-10"></div>
+    </div>
+  );
+};
+
+const TrustIndicators = ({ lang }) => {
+  const t = translations[lang];
+  const icons = [Briefcase, TrendingUp, ShieldCheck, Users];
+
+  return (
+    <div className="bg-[#023558] py-8 border-b-4 border-[#FFCC2A]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-x divide-blue-800/50">
+          {t.trust.map((item, index) => {
+            const Icon = icons[index];
+            return (
+              <div key={index} className="flex flex-col items-center justify-center p-2">
+                <Icon className="w-8 h-8 text-[#FFCC2A] mb-3" />
+                <span className="text-white font-medium text-sm md:text-base">
+                  {item.title}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Services = ({ lang }) => {
+  const t = translations[lang];
+  const [expandedIndex, setExpandedIndex] = useState(null);
+  const icons = [FileText, Search, TrendingUp, Home];
+
+  return (
+    <Section bg="bg-gray-50">
+      <div className="text-center max-w-3xl mx-auto mb-16">
+        <h2 className="text-[#FFCC2A] font-bold tracking-wider uppercase text-sm mb-2">{t.services.badge}</h2>
+        <h3 className="text-3xl md:text-4xl font-extrabold text-[#023558] mb-4">
+          {t.services.title}
+        </h3>
+        <p className="text-[#989A9B] text-lg">
+          {t.services.desc}
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {t.services.items.map((service, index) => {
+          const Icon = icons[index];
+          const isExpanded = expandedIndex === index;
+
+          return (
+            <div key={index} className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group border border-gray-100 flex flex-col">
+              {/* Image section */}
+              <div className="h-48 bg-gray-200 relative overflow-hidden">
+                <img 
+                  src={`/assets/images/service${index + 1}.jpg`} 
+                  alt={service.title} 
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 flex items-center justify-center -z-10 text-gray-400">
+                  [ Local Image: /assets/images/service{index + 1}.jpg ]
+                </div>
+                <div className="absolute bottom-0 left-0 bg-[#FFCC2A] p-3 rounded-tr-2xl z-10 text-[#023558]">
+                  <Icon className="w-6 h-6" />
+                </div>
+              </div>
+              
+              {/* Content section */}
+              <div className="p-8 flex-1 flex flex-col">
+                <h4 className="text-xl font-bold text-[#023558] mb-3">{service.title}</h4>
+                <p className="text-[#989A9B] mb-6 flex-1 transition-all duration-300">
+                  {service.short}
+                  {isExpanded && (
+                    <span className="block mt-3 pt-3 border-t border-gray-100 text-[#023558] font-medium leading-relaxed">
+                      {service.full}
+                    </span>
+                  )}
+                </p>
+                <button 
+                  onClick={() => setExpandedIndex(isExpanded ? null : index)}
+                  className="inline-flex items-center text-[#023558] font-semibold hover:text-[#FFCC2A] transition-colors group/link self-start"
+                >
+                  {isExpanded ? t.btn.showLess : t.btn.learn} 
+                  <ChevronRight className={`ml-1 w-5 h-5 transition-transform ${isExpanded ? 'rotate-90' : 'group-hover/link:translate-x-1'}`} />
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </Section>
+  );
+};
+
+const WhyChooseUs = ({ onApply, lang }) => {
+  const t = translations[lang];
+
+  return (
+    <Section bg="bg-white">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        {/* Left: Image Grid/Collage */}
+        <div className="relative">
+          <div className="grid grid-cols-2 gap-4">
+            <div className="bg-gray-200 rounded-2xl aspect-[4/5] overflow-hidden shadow-md relative">
+              <img src="/assets/images/service1.jpg" alt="Team" className="w-full h-full object-cover" />
+              <div className="absolute inset-0 flex items-center justify-center -z-10 text-gray-400 text-xs text-center p-2">[Local Image: service1.jpg]</div>
+            </div>
+            <div className="bg-[#023558] rounded-2xl aspect-[4/5] overflow-hidden shadow-md relative flex items-center justify-center p-6 text-center transform translate-y-8">
+              <div>
+                <div className="text-[#FFCC2A] font-bold text-4xl mb-2">10+</div>
+                <div className="text-white text-sm font-medium">{t.whyUs.exp}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Content */}
+        <div>
+          <h2 className="text-[#FFCC2A] font-bold tracking-wider uppercase text-sm mb-2">{t.whyUs.badge}</h2>
+          <h3 className="text-3xl md:text-4xl font-extrabold text-[#023558] mb-6 leading-tight">
+            {t.whyUs.title}
+          </h3>
+          <p className="text-[#989A9B] text-lg mb-8 leading-relaxed">
+            {t.whyUs.desc}
+          </p>
+
+          <div className="space-y-4 mb-10">
+            {t.whyUs.points.map((point, index) => (
+              <div key={index} className="flex items-center gap-4 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center">
+                  <CheckCircle className="w-5 h-5 text-[#FFCC2A]" />
+                </div>
+                <span className="font-semibold text-[#023558] text-lg">{point}</span>
+              </div>
+            ))}
+          </div>
+
+          <Button variant="secondary" onClick={onApply}>
+            {t.btn.consult}
+          </Button>
+        </div>
+      </div>
+    </Section>
+  );
+};
+
+const Process = ({ lang }) => {
+  const t = translations[lang];
+  const icons = [FileText, Search, Settings, Play];
+
+  return (
+    <Section bg="bg-[#023558]" className="text-white relative overflow-hidden">
+      <div className="text-center max-w-3xl mx-auto mb-16 relative z-10">
+        <h2 className="text-[#FFCC2A] font-bold tracking-wider uppercase text-sm mb-2">{t.process.badge}</h2>
+        <h3 className="text-3xl md:text-4xl font-extrabold mb-4">
+          {t.process.title}
+        </h3>
+        <p className="text-gray-300 text-lg">
+          {t.process.desc}
+        </p>
+      </div>
+
+      <div className="relative z-10">
+        {/* Connection Line (Desktop) */}
+        <div className="hidden md:block absolute top-12 left-[10%] right-[10%] h-1 bg-blue-800 -z-10"></div>
+
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          {t.process.steps.map((step, index) => {
+            const Icon = icons[index];
+            return (
+              <div key={index} className="relative flex flex-col items-center text-center">
+                <div className="w-24 h-24 rounded-full bg-[#023558] border-4 border-[#FFCC2A] flex items-center justify-center shadow-[0_0_20px_rgba(255,204,42,0.3)] mb-6 z-10">
+                  <Icon className="w-10 h-10 text-[#FFCC2A]" />
+                </div>
+                <div className="bg-white/10 backdrop-blur-sm w-full p-6 rounded-2xl border border-white/5">
+                  <span className="text-[#FFCC2A] font-bold text-xl block mb-2">{t.process.stepLabel} 0{index + 1}</span>
+                  <h4 className="text-xl font-bold mb-3">{step.title}</h4>
+                  <p className="text-gray-300 text-sm leading-relaxed">
+                    {step.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </Section>
+  );
+};
+
+const Testimonials = ({ lang }) => {
+  const t = translations[lang];
+
+  return (
+    <Section bg="bg-gray-50">
+      <div className="text-center max-w-3xl mx-auto mb-16">
+        <h2 className="text-[#FFCC2A] font-bold tracking-wider uppercase text-sm mb-2">{t.testimonials.badge}</h2>
+        <h3 className="text-3xl md:text-4xl font-extrabold text-[#023558] mb-4">
+          {t.testimonials.title}
+        </h3>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {t.testimonials.reviews.map((review, i) => (
+          <div key={i} className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 relative">
+            <div className="flex gap-1 mb-6">
+              {[...Array(5)].map((_, idx) => (
+                <Star key={idx} className="w-5 h-5 fill-[#FFCC2A] text-[#FFCC2A]" />
+              ))}
+            </div>
+            <p className="text-[#989A9B] italic mb-8 relative z-10">
+              "{review.feedback}"
+            </p>
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center text-[#023558] font-bold text-lg">
+                {review.name.charAt(0)}
+              </div>
+              <div>
+                <h5 className="font-bold text-[#023558]">{review.name}</h5>
+                <p className="text-sm text-[#B4B6B8]">{review.pos}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+};
+
+const FAQ = ({ lang }) => {
+  const t = translations[lang];
+  const [openIndex, setOpenIndex] = useState(0);
+
+  return (
+    <Section bg="bg-white">
+      <div className="max-w-3xl mx-auto">
+        <div className="text-center mb-12">
+          <h2 className="text-[#FFCC2A] font-bold tracking-wider uppercase text-sm mb-2">{t.faq.badge}</h2>
+          <h3 className="text-3xl md:text-4xl font-extrabold text-[#023558] mb-4">
+            {t.faq.title}
+          </h3>
+        </div>
+
+        <div className="space-y-4">
+          {t.faq.items.map((faq, index) => (
+            <div 
+              key={index} 
+              className={`border rounded-xl overflow-hidden transition-all duration-300 ${openIndex === index ? 'border-[#023558] shadow-md' : 'border-gray-200 hover:border-gray-300'}`}
+            >
+              <button
+                className="w-full px-6 py-5 text-left flex justify-between items-center bg-white"
+                onClick={() => setOpenIndex(openIndex === index ? -1 : index)}
+              >
+                <span className={`font-semibold text-lg ${openIndex === index ? 'text-[#023558]' : 'text-gray-800'}`}>
+                  {faq.q}
+                </span>
+                <ChevronDown className={`w-5 h-5 text-gray-500 transition-transform duration-300 ${openIndex === index ? 'rotate-180 text-[#023558]' : ''}`} />
+              </button>
+              <div 
+                className={`px-6 overflow-hidden transition-all duration-300 ease-in-out ${openIndex === index ? 'max-h-40 pb-5 opacity-100' : 'max-h-0 opacity-0'}`}
+              >
+                <p className="text-[#989A9B]">{faq.a}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Section>
+  );
+};
+
+const CTA = ({ onApply, lang }) => {
+  const t = translations[lang];
+  return (
+    <Section className="!py-0">
+      <div className="bg-[#023558] rounded-3xl p-8 md:p-16 text-center shadow-2xl relative overflow-hidden transform -translate-y-8 md:-translate-y-12">
+        <div className="relative z-10">
+          <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-6">
+            {t.cta.title1} <span className="text-[#FFCC2A]">{t.cta.title2}</span>
+          </h2>
+          <p className="text-gray-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+            {t.cta.desc}
+          </p>
+          <Button variant="primary" className="px-8 py-4 text-lg" onClick={onApply}>
+            {t.btn.apply}
+          </Button>
+        </div>
+        
+        {/* Abstract shapes */}
+        <div className="absolute top-0 right-0 p-12 opacity-10">
+          <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="100" fill="#FFCC2A"/>
+          </svg>
+        </div>
+        <div className="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 opacity-10">
+          <svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="150" cy="150" r="150" fill="white"/>
+          </svg>
+        </div>
+      </div>
+    </Section>
+  );
+};
+
+const Footer = ({ navigate, lang }) => {
+  const t = translations[lang];
+  return (
+    <footer className="bg-[#012239] pt-20 pb-10 text-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          
+          {/* Brand Col */}
+          <div className="space-y-6">
+            <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('home')}>
+              <div className="w-10 h-10 bg-[#FFCC2A] rounded-lg flex items-center justify-center text-[#023558] font-bold text-xl">
+                EC
+              </div>
+              <span className="font-bold text-2xl text-white">
+                ECFin<span className="text-[#FFCC2A]">Hub</span>
+              </span>
+            </div>
+            <p className="text-[#989A9B] text-sm leading-relaxed">
+              {t.footer.desc}
+            </p>
+          </div>
+
+          {/* Links Col 1 */}
+          <div>
+            <h4 className="text-lg font-bold mb-6 text-white border-b border-[#023558] pb-2 inline-block">{t.footer.company}</h4>
+            <ul className="space-y-4">
+              <li><button onClick={() => navigate('home')} className="text-[#B4B6B8] hover:text-[#FFCC2A] transition-colors text-sm">{t.nav.home}</button></li>
+              <li><button onClick={() => navigate('about')} className="text-[#B4B6B8] hover:text-[#FFCC2A] transition-colors text-sm">{t.nav.about}</button></li>
+              <li><button onClick={() => navigate('services')} className="text-[#B4B6B8] hover:text-[#FFCC2A] transition-colors text-sm">{t.services.badge}</button></li>
+              <li><button onClick={() => navigate('faq')} className="text-[#B4B6B8] hover:text-[#FFCC2A] transition-colors text-sm">{t.nav.faq}</button></li>
+            </ul>
+          </div>
+
+          {/* Links Col 2 */}
+          <div>
+            <h4 className="text-lg font-bold mb-6 text-white border-b border-[#023558] pb-2 inline-block">{t.footer.servicesLabel}</h4>
+            <ul className="space-y-4">
+              <li><button onClick={() => navigate('services')} className="text-[#B4B6B8] hover:text-[#FFCC2A] transition-colors text-sm text-left">{t.services.items[0].title}</button></li>
+              <li><button onClick={() => navigate('services')} className="text-[#B4B6B8] hover:text-[#FFCC2A] transition-colors text-sm text-left">{t.services.items[1].title}</button></li>
+              <li><button onClick={() => navigate('services')} className="text-[#B4B6B8] hover:text-[#FFCC2A] transition-colors text-sm text-left">{t.services.items[2].title}</button></li>
+              <li><button onClick={() => navigate('services')} className="text-[#B4B6B8] hover:text-[#FFCC2A] transition-colors text-sm text-left">{t.services.items[3].title}</button></li>
+            </ul>
+          </div>
+
+          {/* Contact Col */}
+          <div>
+            <h4 className="text-lg font-bold mb-6 text-white border-b border-[#023558] pb-2 inline-block">{t.footer.contact}</h4>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-[#FFCC2A] flex-shrink-0 mt-0.5" />
+                <span className="text-[#B4B6B8] text-sm">
+                  {t.footer.office}
+                </span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="w-5 h-5 text-[#FFCC2A] flex-shrink-0" />
+                <span className="text-[#B4B6B8] text-sm">+60 3-1234 5678</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="w-5 h-5 text-[#FFCC2A] flex-shrink-0" />
+                <span className="text-[#B4B6B8] text-sm">hello@ecfinhub.com</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div className="border-t border-[#023558] pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-[#989A9B] text-sm text-center md:text-left">
+            &copy; {new Date().getFullYear()} ECFinHub. {t.footer.rights}
+          </p>
+          <div className="flex gap-4">
+            <button className="text-[#B4B6B8] hover:text-[#FFCC2A] text-sm transition-colors">{t.footer.terms}</button>
+            <button className="text-[#B4B6B8] hover:text-[#FFCC2A] text-sm transition-colors">{t.footer.privacy}</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+// --- KOMPONEN BORANG PERMOHONAN ---
+const ApplicationForm = ({ onBack, lang }) => {
+  const t = translations[lang];
+  return (
+    <div className="min-h-screen bg-gray-50 pt-28 pb-12">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <button 
+          onClick={onBack}
+          className="flex items-center text-[#023558] hover:text-[#FFCC2A] font-medium mb-8 transition-colors"
+        >
+          <ArrowLeft className="w-5 h-5 mr-2" />
+          {t.btn.back}
+        </button>
+
+        <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12 border border-gray-100">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-extrabold text-[#023558] mb-4">{t.form.title}</h2>
+            <p className="text-[#989A9B]">{t.form.desc}</p>
+          </div>
+
+          <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); alert(t.form.success); onBack(); }}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">{t.form.name}</label>
+                <input type="text" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#023558] focus:border-transparent outline-none transition-all" placeholder="John Doe" required />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">{t.form.phone}</label>
+                <input type="tel" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#023558] focus:border-transparent outline-none transition-all" placeholder="+60 12-345 6789" required />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t.form.email}</label>
+              <input type="email" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#023558] focus:border-transparent outline-none transition-all" placeholder="john@example.com" required />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t.form.serviceReq}</label>
+              <select className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#023558] focus:border-transparent outline-none transition-all bg-white" required>
+                <option value="">{t.form.selectSvc}</option>
+                <option value="debt">{t.form.optDebt}</option>
+                <option value="loan">{t.form.optLoan}</option>
+                <option value="planning">{t.form.optPlan}</option>
+                <option value="mortgage">{t.form.optMortgage}</option>
+                <option value="other">{t.form.optOther}</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t.form.notes}</label>
+              <textarea rows="4" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#023558] focus:border-transparent outline-none transition-all" placeholder={t.form.notesPlaceholder}></textarea>
+            </div>
+
+            <div className="pt-4">
+              <Button type="submit" variant="primary" className="w-full py-4 text-lg">
+                {t.btn.submit}
+              </Button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- PAGE WRAPPERS (Simulasi Multi-page Routing) ---
+
+const HomePage = ({ onApply, lang, navigate }) => (
+  <>
+    <Hero onApply={onApply} lang={lang} navigate={navigate} />
+    <TrustIndicators lang={lang} />
+    <Services lang={lang} />
+    <WhyChooseUs onApply={onApply} lang={lang} />
+    <Process lang={lang} />
+    <Testimonials lang={lang} />
+    <FAQ lang={lang} />
+    <CTA onApply={onApply} lang={lang} />
+  </>
+);
+
+const ServicesPage = ({ onApply, navigate, lang }) => {
+  const t = translations[lang];
+  return (
+    <>
+      <PageHeader title={t.pages.servicesTitle} subtitle={t.pages.servicesSub} />
+      <Services lang={lang} />
+      <Process lang={lang} />
+      <CTA onApply={onApply} lang={lang} />
+    </>
+  );
+};
+
+const AboutPage = ({ onApply, lang }) => {
+  const t = translations[lang];
+  return (
+    <>
+      <PageHeader title={t.pages.aboutTitle} subtitle={t.pages.aboutSub} />
+      <WhyChooseUs onApply={onApply} lang={lang} />
+      <TrustIndicators lang={lang} />
+      <Testimonials lang={lang} />
+      <CTA onApply={onApply} lang={lang} />
+    </>
+  );
+};
+
+const FAQPage = ({ onApply, lang }) => {
+  const t = translations[lang];
+  return (
+    <>
+      <PageHeader title={t.pages.faqTitle} subtitle={t.pages.faqSub} />
+      <FAQ lang={lang} />
+      <CTA onApply={onApply} lang={lang} />
+    </>
+  );
+};
+
+const ContactPage = ({ onApply, lang }) => {
+  const t = translations[lang];
+  return (
+    <>
+      <PageHeader title={t.pages.contactTitle} subtitle={t.pages.contactSub} />
+      <Section bg="bg-white">
+        <div className="max-w-3xl mx-auto text-center">
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            <div className="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+              <Phone className="w-10 h-10 text-[#FFCC2A] mx-auto mb-4" />
+              <h4 className="font-bold text-[#023558] mb-2">{t.contactPage.phone}</h4>
+              <p className="text-gray-600">+60 3-1234 5678</p>
+            </div>
+            <div className="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+              <Mail className="w-10 h-10 text-[#FFCC2A] mx-auto mb-4" />
+              <h4 className="font-bold text-[#023558] mb-2">{t.contactPage.email}</h4>
+              <p className="text-gray-600">hello@ecfinhub.com</p>
+            </div>
+            <div className="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+              <MapPin className="w-10 h-10 text-[#FFCC2A] mx-auto mb-4" />
+              <h4 className="font-bold text-[#023558] mb-2">{t.contactPage.office}</h4>
+              <p className="text-gray-600">KL Sentral, Kuala Lumpur</p>
+            </div>
+          </div>
+          <Button variant="primary" className="px-8 py-4" onClick={onApply}>
+            {t.btn.sendMsg}
+          </Button>
+        </div>
+      </Section>
+    </>
+  );
+};
+
+// --- MAIN APP COMPONENT ---
+
+export default function App() {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [language, setLanguage] = useState('EN'); // EN atau MS
+
+  // Fungsi navigasi yang akan skrol ke atas automatik
+  const navigate = (page) => {
+    setCurrentPage(page);
+    window.scrollTo(0, 0);
+  };
+
+  const toggleLanguage = () => {
+    setLanguage(prev => prev === 'EN' ? 'MS' : 'EN');
+  };
+
+  // Switch/Case untuk memaparkan 'Page' berdasarkan state
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'home':
+        return <HomePage onApply={() => navigate('form')} lang={language} navigate={navigate} />;
+      case 'services':
+        return <ServicesPage onApply={() => navigate('form')} navigate={navigate} lang={language} />;
+      case 'about':
+        return <AboutPage onApply={() => navigate('form')} lang={language} />;
+      case 'faq':
+        return <FAQPage onApply={() => navigate('form')} lang={language} />;
+      case 'contact':
+        return <ContactPage onApply={() => navigate('form')} lang={language} />;
+      case 'form':
+        return <ApplicationForm onBack={() => navigate('home')} lang={language} />;
+      default:
+        return <HomePage onApply={() => navigate('form')} lang={language} navigate={navigate} />;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-white font-sans text-gray-900 flex flex-col">
+      <Navbar 
+        navigate={navigate} 
+        onApply={() => navigate('form')} 
+        lang={language} 
+        toggleLang={toggleLanguage} 
+      />
+      
+      {/* Content Area */}
+      <main className="flex-grow">
+        {renderPage()}
+      </main>
+      
+      <Footer navigate={navigate} lang={language} />
+    </div>
+  );
+}
